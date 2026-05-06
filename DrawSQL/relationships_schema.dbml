@@ -1,0 +1,29 @@
+Table Customers {
+  id integer [pk]
+  name text [not null]
+}
+
+Table Orders {
+  id integer [pk]
+  customer_id integer [not null]
+  order_date text [not null]
+}
+
+Table Books {
+  id integer [pk]
+  title text [not null]
+}
+
+Table Order_Items {
+  id integer [pk]
+  order_id integer [not null]
+  book_id integer [not null]
+}
+
+Ref: Orders.customer_id > Customers.id
+Ref: Order_Items.order_id > Orders.id
+Ref: Order_Items.book_id > Books.id
+
+// Relationships:
+// 1:M  Customers -> Orders
+// M:N  Orders <-> Books (through Order_Items)
